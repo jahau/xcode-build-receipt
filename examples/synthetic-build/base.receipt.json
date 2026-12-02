@@ -1,0 +1,122 @@
+{
+  "build" : {
+    "action" : {
+      "available" : true,
+      "value" : "Build project WeatherApp with scheme WeatherApp"
+    },
+    "analyzerWarningCount" : {
+      "available" : false,
+      "reason" : "build-results has no analyzerWarningCount"
+    },
+    "analyzerWarnings" : {
+      "available" : false,
+      "reason" : "build-results has no analyzerWarnings"
+    },
+    "destination" : {
+      "available" : true,
+      "value" : {
+        "architecture" : "arm64",
+        "modelName" : "iPhone 16",
+        "osVersion" : "18.2",
+        "platform" : "iOS Simulator"
+      }
+    },
+    "durationMilliseconds" : {
+      "available" : true,
+      "value" : 84250
+    },
+    "errorCount" : {
+      "available" : true,
+      "value" : 0
+    },
+    "errors" : {
+      "available" : true,
+      "value" : []
+    },
+    "status" : {
+      "available" : true,
+      "value" : "succeeded"
+    },
+    "warningCount" : {
+      "available" : true,
+      "value" : 2
+    },
+    "warnings" : {
+      "available" : true,
+      "value" : [
+        {
+          "file" : "Packages/WeatherKit/Sources/Client.swift",
+          "issueType" : "Swift Compiler Warning",
+          "line" : 88,
+          "message" : "Variable 'retries' was never mutated; consider changing to 'let' constant",
+          "target" : "WeatherKit"
+        },
+        {
+          "file" : "Sources/Forecast/ForecastLoader.swift",
+          "issueType" : "Swift Compiler Warning",
+          "line" : 42,
+          "message" : "'init(contentsOf:)' was deprecated in iOS 18.0: Use the async variant",
+          "target" : "WeatherApp"
+        }
+      ]
+    }
+  },
+  "label" : "main@4f2c1d0",
+  "schemaVersion" : "1.0",
+  "source" : {
+    "bundleName" : "WeatherApp-main.xcresult",
+    "xcresulttoolVersion" : {
+      "available" : true,
+      "value" : "24053 (format 3.56)"
+    }
+  },
+  "tests" : {
+    "devices" : {
+      "available" : true,
+      "value" : [
+        {
+          "architecture" : "arm64",
+          "modelName" : "iPhone 16",
+          "osVersion" : "18.2",
+          "platform" : "iOS Simulator"
+        }
+      ]
+    },
+    "durationMilliseconds" : {
+      "available" : true,
+      "value" : 41500
+    },
+    "expectedFailureCount" : {
+      "available" : false,
+      "reason" : "test-results summary has no expectedFailures"
+    },
+    "failedCount" : {
+      "available" : true,
+      "value" : 0
+    },
+    "failedTests" : {
+      "available" : true,
+      "value" : []
+    },
+    "passedCount" : {
+      "available" : true,
+      "value" : 47
+    },
+    "result" : {
+      "available" : true,
+      "value" : "Passed"
+    },
+    "skippedCount" : {
+      "available" : true,
+      "value" : 1
+    },
+    "totalCount" : {
+      "available" : true,
+      "value" : 48
+    }
+  },
+  "tool" : {
+    "name" : "xcode-build-receipt",
+    "version" : "0.1.0"
+  }
+}
