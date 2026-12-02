@@ -131,14 +131,16 @@ final class ParserTests: XCTestCase {
     func testDeeplyNestedTreeIsRejectedWithoutCrashing() {
         var json = #"{"nodeType": "Test Case", "result": "Failed", "name": "deep()"}"#
         for _ in 0..<200 { json = #"{"nodeType": "Test Suite", "name": "s", "children": ["# + json + "]}" }
-        let data = Data(#"{"testNodes": ["#.utf8 + Data(json.utf8) + Data("]}".utf8)
+        let document: String = "{\"testNodes\": [" + json + "]}"
+        let data = Data(document.utf8)
         let tests = parser.testSection(summary: nil, tests: data, summaryMissingReason: "x", testsMissingReason: "y")
         XCTAssertNil(tests.failedTests.value)
     }
 
     func testIssueListIsBounded() {
         let many = (0..<(ResultParser.maxIssuesPerKind + 50)).map { #"{"issueType": "Warning", "message": "w\#($0)"}"# }.joined(separator: ",")
-        let data = Data(#"{"warnings": ["#.utf8 + Data(many.utf8) + Data("]}".utf8)
+        let document: String = "{\"warnings\": [" + many + "]}"
+        let data = Data(document.utf8)
         XCTAssertEqual(parser.buildSection(from: data).warnings.value?.count, ResultParser.maxIssuesPerKind)
     }
 }
