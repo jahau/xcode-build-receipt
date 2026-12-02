@@ -117,6 +117,10 @@ public struct ResultParser: Sendable {
         return .available(ResultParser.sorted(out))
     }
 
+    static func sortKey(_ d: Destination) -> [String] {
+        [d.platform ?? "", d.osVersion ?? "", d.modelName ?? "", d.architecture ?? ""]
+    }
+
     static func sorted(_ issues: [Issue]) -> [Issue] {
         issues.sorted { a, b in
             (a.file ?? "", a.line ?? 0, a.issueType, a.message, a.target ?? "") < (b.file ?? "", b.line ?? 0, b.issueType, b.message, b.target ?? "")
@@ -186,7 +190,8 @@ public struct ResultParser: Sendable {
             }
             if let devices = t["devices"] as? [Any] {
                 let parsed = devices.compactMap { destination($0) }
-                section.devices = .available(Array(Set(parsed)).sorted { ($0.platform ?? "", $0.osVersion ?? "", $0.modelName ?? "", $0.architecture ?? "") < ($1.platform ?? "", $1.osVersion ?? "", $1.modelName ?? "", $1.architecture ?? "") })
+                let unique: [Destination] = Array(Set(parsed))
+                section.devices = .available(unique.sorted { ResultParser.sortKey($0).lexicographicallyPrecedes(ResultParser.sortKey($1)) })
             } else {
                 section.devices = .unavailable(reason: "test-results tests has no devices")
             }

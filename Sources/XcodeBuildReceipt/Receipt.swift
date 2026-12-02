@@ -182,9 +182,17 @@ public enum ReceiptCoding {
     public static func encode(_ receipt: Receipt) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        var data = try encoder.encode(receipt)
-        data.append(0x0A)
-        return data
+        let text = String(decoding: try encoder.encode(receipt), as: UTF8.self)
+        return Data((normalizeEmptyContainers(text) + "\n").utf8)
+    }
+
+    /// Foundation versions differ in how they pretty-print empty arrays and objects ("[]" or "["
+    /// and "]" on separate lines). Writing them as "[]" and "{}" keeps receipts byte-identical
+    /// across Xcode and macOS versions. Strings cannot contain a raw line break, so this never
+    /// changes string values.
+    static func normalizeEmptyContainers(_ json: String) -> String {
+        let pattern = try! NSRegularExpression(pattern: "([\\[{])\\n[ \\n]*([\\]}])")
+        return pattern.stringByReplacingMatches(in: json, range: NSRange(json.startIndex..., in: json), withTemplate: "$1$2")
     }
 
     public static func decode(_ data: Data) throws -> Receipt {

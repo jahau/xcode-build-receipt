@@ -133,6 +133,12 @@ final class ReceiptCodingTests: XCTestCase {
         XCTAssertEqual(first, second)
         XCTAssertEqual(try ReceiptCoding.decode(first), receipt)
         XCTAssertTrue(string(first).hasSuffix("}\n"))
+        XCTAssertTrue(string(first).contains("\"value\" : []"), "empty lists are written as []")
+    }
+
+    func testEmptyContainersAreNormalized() {
+        XCTAssertEqual(ReceiptCoding.normalizeEmptyContainers("{\n  \"a\" : [\n\n  ],\n  \"b\" : {\n  }\n}"), "{\n  \"a\" : [],\n  \"b\" : {}\n}")
+        XCTAssertEqual(ReceiptCoding.normalizeEmptyContainers("{\n  \"a\" : [\n    1\n  ]\n}"), "{\n  \"a\" : [\n    1\n  ]\n}")
     }
 
     func testReceiptsContainNoSensitiveValues() throws {
