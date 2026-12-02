@@ -3,11 +3,11 @@ import XCTest
 
 final class SampleTests: XCTestCase {
     func testAddPasses() {
-        XCTAssertEqual(add(2, 3), 5)
+        XCTAssertEqual(sum(2, 3), 5)
     }
 
     func testDeliberateFailure() {
-        XCTAssertEqual(add(2, 2), 5, "deliberate failure for the integration test")
+        XCTAssertEqual(sum(2, 2), 5, "deliberate failure for the integration test")
     }
 
     func testSkipped() throws {
@@ -16,7 +16,7 @@ final class SampleTests: XCTestCase {
 
     func testExpectedFailure() {
         XCTExpectFailure("deliberate expected failure") {
-            XCTAssertEqual(add(1, 1), 3)
+            XCTAssertEqual(sum(1, 1), 3)
         }
     }
 }
