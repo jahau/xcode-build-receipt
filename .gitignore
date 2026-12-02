@@ -1,0 +1,11 @@
+# SwiftPM and Xcode
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult/
+Package.resolved
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
