@@ -1,0 +1,42 @@
+{
+  "actionTitle": "Build project SampleApp with scheme SampleApp",
+  "analyzerWarningCount": 1,
+  "analyzerWarnings": [
+    {
+      "issueType": "Analyzer Warning",
+      "message": "Potential leak of an object stored into 'buffer'",
+      "targetName": "SampleApp",
+      "sourceURL": "file:///Users/alice/Code/SampleApp/Sources/Buffer.m#EndingColumnNumber=9&EndingLineNumber=40&StartingColumnNumber=9&StartingLineNumber=40&Timestamp=786000000.0",
+      "className": "DVTTextDocumentLocation"
+    }
+  ],
+  "destination": {
+    "architecture": "arm64",
+    "deviceId": "C9052A05-F7A1-4E33-880E-3FB3485C3F49",
+    "deviceName": "Alice's iPhone",
+    "modelName": "iPhone 16 Pro",
+    "osBuildNumber": "23B86",
+    "osVersion": "26.1",
+    "platform": "iOS Simulator"
+  },
+  "endTime": 1763935357.829,
+  "errorCount": 0,
+  "errors": [],
+  "startTime": 1763935325.329,
+  "status": "succeeded",
+  "warningCount": 2,
+  "warnings": [
+    {
+      "issueType": "Swift Compiler Warning",
+      "message": "Initialization of immutable value 'unused' was never used; consider replacing with assignment to '_' or removing it",
+      "targetName": "SampleApp",
+      "sourceURL": "file:///Users/alice/Code/SampleApp/Sources/Content%20View.swift#EndingColumnNumber=12&EndingLineNumber=13&StartingColumnNumber=12&StartingLineNumber=13&Timestamp=786000000.0"
+    },
+    {
+      "issueType": "Warning",
+      "message": "Code signing identity \"Apple Development: Alice Example (AB12CD34EF)\" from /Users/alice/Library/Developer/Xcode/DerivedData/SampleApp-abcdefghijklmnop/Build/Intermediates.noindex/x.xcent is about to expire; contact alice@example.com",
+      "targetName": "SampleApp"
+    }
+  ],
+  "futureField": {"addedIn": "Xcode 99"}
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Test - SampleApp",
+  "startTime": 1763935360.0,
+  "finishTime": 1763935402.25,
+  "environmentDescription": "SampleApp - iPhone 16 Pro - alice-macbook",
+  "result": "Failed",
+  "totalTestCount": 6,
+  "passedTests": 3,
+  "failedTests": 1,
+  "skippedTests": 1,
+  "expectedFailures": 1,
+  "statistics": [],
+  "devicesAndConfigurations": [],
+  "testFailures": [
+    {"testName": "testAlwaysFails()", "targetName": "SampleAppTests", "failureText": "XCTAssertEqual failed: token=hunter2 in /Users/alice/Code/SampleApp/Tests/A.swift", "testIdentifier": 1}
+  ],
+  "topInsights": []
+}
