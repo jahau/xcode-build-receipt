@@ -1,5 +1,9 @@
 # xcode-build-receipt
 
+[![CI](https://github.com/jahau/xcode-build-receipt/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/xcode-build-receipt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/xcode-build-receipt)](https://github.com/jahau/xcode-build-receipt/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 `xcode-build-receipt` turns an Xcode result bundle (`.xcresult`) into a small, versioned JSON
 **receipt** (build status and duration, warnings, errors, analyzer warnings and test results), and
 compares two receipts as a Markdown report. Receipts are redacted so they can be kept as CI
