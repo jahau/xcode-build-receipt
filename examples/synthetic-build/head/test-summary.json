@@ -1,0 +1,16 @@
+{
+  "title": "Test - WeatherApp",
+  "startTime": 1764586500.0,
+  "finishTime": 1764586549.75,
+  "environmentDescription": "WeatherApp - iPhone 16 - demo-mac",
+  "result": "Failed",
+  "totalTestCount": 51,
+  "passedTests": 48,
+  "failedTests": 2,
+  "skippedTests": 1,
+  "expectedFailures": 0,
+  "statistics": [],
+  "devicesAndConfigurations": [],
+  "testFailures": [],
+  "topInsights": []
+}

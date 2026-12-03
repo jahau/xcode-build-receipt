@@ -1,0 +1,20 @@
+{
+  "actionTitle": "Build project WeatherApp with scheme WeatherApp",
+  "status": "succeeded",
+  "startTime": 1764586400.0,
+  "endTime": 1764586497.6,
+  "warningCount": 4,
+  "errorCount": 0,
+  "analyzerWarningCount": 1,
+  "warnings": [
+    {"issueType": "Swift Compiler Warning", "message": "'init(contentsOf:)' was deprecated in iOS 18.0: Use the async variant", "targetName": "WeatherApp", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Sources/Forecast/ForecastLoader.swift#StartingLineNumber=44&StartingColumnNumber=17"},
+    {"issueType": "Swift Compiler Warning", "message": "Variable 'retries' was never mutated; consider changing to 'let' constant", "targetName": "WeatherKit", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Packages/WeatherKit/Sources/Client.swift#StartingLineNumber=87&StartingColumnNumber=12"},
+    {"issueType": "Swift Compiler Warning", "message": "Capture of 'self' with non-sendable type 'RateLimiter' in a '@Sendable' closure", "targetName": "WeatherKit", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Packages/WeatherKit/Sources/RateLimiter.swift#StartingLineNumber=22&StartingColumnNumber=9"},
+    {"issueType": "Warning", "message": "Signing for \"WeatherApp\" uses \"Apple Development: Demo Developer (AB12CD34EF)\" with provisioning profile 0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D from /Users/demo/Library/Developer/Xcode/DerivedData/WeatherApp-fqzxabcdefghij/Build/Intermediates.noindex/WeatherApp.build/entitlements.plist", "targetName": "WeatherApp"}
+  ],
+  "errors": [],
+  "analyzerWarnings": [
+    {"issueType": "Analyzer Warning", "message": "Value stored to 'window' is never read", "targetName": "WeatherKit", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Packages/WeatherKit/Sources/RateLimiter.swift#StartingLineNumber=35&StartingColumnNumber=5"}
+  ],
+  "destination": {"architecture": "arm64", "deviceId": "6F1A2B3C-4D5E-4F60-8A9B-0C1D2E3F4A5B", "deviceName": "iPhone 16", "modelName": "iPhone 16", "osVersion": "18.2", "platform": "iOS Simulator"}
+}

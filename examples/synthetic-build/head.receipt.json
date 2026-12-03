@@ -1,0 +1,145 @@
+{
+  "build" : {
+    "action" : {
+      "available" : true,
+      "value" : "Build project WeatherApp with scheme WeatherApp"
+    },
+    "analyzerWarningCount" : {
+      "available" : true,
+      "value" : 1
+    },
+    "analyzerWarnings" : {
+      "available" : true,
+      "value" : [
+        {
+          "file" : "Packages/WeatherKit/Sources/RateLimiter.swift",
+          "issueType" : "Analyzer Warning",
+          "line" : 36,
+          "message" : "Value stored to 'window' is never read",
+          "target" : "WeatherKit"
+        }
+      ]
+    },
+    "destination" : {
+      "available" : true,
+      "value" : {
+        "architecture" : "arm64",
+        "modelName" : "iPhone 16",
+        "osVersion" : "18.2",
+        "platform" : "iOS Simulator"
+      }
+    },
+    "durationMilliseconds" : {
+      "available" : true,
+      "value" : 97600
+    },
+    "errorCount" : {
+      "available" : true,
+      "value" : 0
+    },
+    "errors" : {
+      "available" : true,
+      "value" : []
+    },
+    "status" : {
+      "available" : true,
+      "value" : "succeeded"
+    },
+    "warningCount" : {
+      "available" : true,
+      "value" : 4
+    },
+    "warnings" : {
+      "available" : true,
+      "value" : [
+        {
+          "issueType" : "Warning",
+          "message" : "Signing for \"WeatherApp\" uses \"<signing identity>\" with provisioning profile <uuid> from <path>/entitlements.plist",
+          "target" : "WeatherApp"
+        },
+        {
+          "file" : "Packages/WeatherKit/Sources/Client.swift",
+          "issueType" : "Swift Compiler Warning",
+          "line" : 88,
+          "message" : "Variable 'retries' was never mutated; consider changing to 'let' constant",
+          "target" : "WeatherKit"
+        },
+        {
+          "file" : "Packages/WeatherKit/Sources/RateLimiter.swift",
+          "issueType" : "Swift Compiler Warning",
+          "line" : 23,
+          "message" : "Capture of 'self' with non-sendable type 'RateLimiter' in a '@Sendable' closure",
+          "target" : "WeatherKit"
+        },
+        {
+          "file" : "Sources/Forecast/ForecastLoader.swift",
+          "issueType" : "Swift Compiler Warning",
+          "line" : 45,
+          "message" : "'init(contentsOf:)' was deprecated in iOS 18.0: Use the async variant",
+          "target" : "WeatherApp"
+        }
+      ]
+    }
+  },
+  "label" : "pr-128@9b8e7a6",
+  "schemaVersion" : "1.0",
+  "source" : {
+    "bundleName" : "WeatherApp-pr-128.xcresult",
+    "xcresulttoolVersion" : {
+      "available" : true,
+      "value" : "24053 (format 3.56)"
+    }
+  },
+  "tests" : {
+    "devices" : {
+      "available" : true,
+      "value" : [
+        {
+          "architecture" : "arm64",
+          "modelName" : "iPhone 16",
+          "osVersion" : "18.2",
+          "platform" : "iOS Simulator"
+        }
+      ]
+    },
+    "durationMilliseconds" : {
+      "available" : true,
+      "value" : 49750
+    },
+    "expectedFailureCount" : {
+      "available" : true,
+      "value" : 0
+    },
+    "failedCount" : {
+      "available" : true,
+      "value" : 2
+    },
+    "failedTests" : {
+      "available" : true,
+      "value" : [
+        "CacheTests/testExpiry()",
+        "RateLimiterTests/testRejectsEleventhRequest()"
+      ]
+    },
+    "passedCount" : {
+      "available" : true,
+      "value" : 48
+    },
+    "result" : {
+      "available" : true,
+      "value" : "Failed"
+    },
+    "skippedCount" : {
+      "available" : true,
+      "value" : 1
+    },
+    "totalCount" : {
+      "available" : true,
+      "value" : 51
+    }
+  },
+  "tool" : {
+    "name" : "xcode-build-receipt",
+    "version" : "0.1.0"
+  }
+}

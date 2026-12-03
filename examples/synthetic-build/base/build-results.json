@@ -1,0 +1,14 @@
+{
+  "actionTitle": "Build project WeatherApp with scheme WeatherApp",
+  "status": "succeeded",
+  "startTime": 1764500000.0,
+  "endTime": 1764500084.25,
+  "warningCount": 2,
+  "errorCount": 0,
+  "warnings": [
+    {"issueType": "Swift Compiler Warning", "message": "'init(contentsOf:)' was deprecated in iOS 18.0: Use the async variant", "targetName": "WeatherApp", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Sources/Forecast/ForecastLoader.swift#EndingColumnNumber=31&EndingLineNumber=41&StartingColumnNumber=17&StartingLineNumber=41&Timestamp=786000000.0"},
+    {"issueType": "Swift Compiler Warning", "message": "Variable 'retries' was never mutated; consider changing to 'let' constant", "targetName": "WeatherKit", "sourceURL": "file:///Users/demo/Projects/WeatherApp/Packages/WeatherKit/Sources/Client.swift#StartingLineNumber=87&StartingColumnNumber=12"}
+  ],
+  "errors": [],
+  "destination": {"architecture": "arm64", "deviceId": "6F1A2B3C-4D5E-4F60-8A9B-0C1D2E3F4A5B", "deviceName": "iPhone 16", "modelName": "iPhone 16", "osVersion": "18.2", "platform": "iOS Simulator"}
+}

@@ -1,0 +1,43 @@
+{
+  "devices": [
+    {"architecture": "arm64", "deviceId": "C9052A05-F7A1-4E33-880E-3FB3485C3F49", "deviceName": "Alice's iPhone", "modelName": "iPhone 16 Pro", "osBuildNumber": "23B86", "osVersion": "26.1", "platform": "iOS Simulator"}
+  ],
+  "testNodes": [
+    {
+      "name": "SampleApp",
+      "nodeType": "Test Plan",
+      "result": "Failed",
+      "children": [
+        {
+          "name": "SampleAppTests",
+          "nodeType": "Unit test bundle",
+          "result": "Failed",
+          "children": [
+            {
+              "name": "SampleAppTests",
+              "nodeType": "Test Suite",
+              "result": "Failed",
+              "children": [
+                {"name": "testAlwaysFails()", "nodeType": "Test Case", "nodeIdentifier": "SampleAppTests/testAlwaysFails()", "result": "Failed", "durationInSeconds": 0.005,
+                 "children": [{"name": "SampleAppTests.swift:14: XCTAssertEqual failed", "nodeType": "Failure Message"}]},
+                {"name": "testExpectedFailure()", "nodeType": "Test Case", "nodeIdentifier": "SampleAppTests/testExpectedFailure()", "result": "Expected Failure"},
+                {"name": "testSkipped()", "nodeType": "Test Case", "nodeIdentifier": "SampleAppTests/testSkipped()", "result": "Skipped"},
+                {"name": "testPassing()", "nodeType": "Test Case", "nodeIdentifier": "SampleAppTests/testPassing()", "result": "Passed"}
+              ]
+            },
+            {
+              "name": "ParameterizedTests",
+              "nodeType": "Test Suite",
+              "result": "Passed",
+              "children": [
+                {"name": "testRetries(count:)", "nodeType": "Test Case", "nodeIdentifier": "ParameterizedTests/testRetries(count:)", "result": "Passed",
+                 "children": [{"name": "count: 3", "nodeType": "Arguments", "result": "Passed"}]},
+                {"name": "testOther()", "nodeType": "Test Case", "nodeIdentifier": "ParameterizedTests/testOther()", "result": "Passed"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
