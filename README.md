@@ -28,6 +28,10 @@ $ xcode-build-receipt compare base.json head.json --fail-on-regression
 (excerpt; the full report of this synthetic example is
 [examples/synthetic-build/comparison.md](examples/synthetic-build/comparison.md))
 
+It can also compare **build settings** saved with `xcodebuild -showBuildSettings -json`, per target
+and configuration, and explain what changed: deployment targets, Swift versions, optimization,
+SDKs and architectures (see [Build settings drift](#build-settings-drift)).
+
 ## Requirements and installation
 
 - macOS 13 or later with **Xcode 16 or later** selected (`xcode-select -p`, or `DEVELOPER_DIR`).
@@ -81,8 +85,58 @@ failing tests, or its build or test result stops succeeding. Unavailable data is
 a regression. Strings from receipts are escaped, so a crafted warning message cannot add links,
 HTML or table cells to the report.
 
-Exit codes: 0 success; 1 regression found (`compare --fail-on-regression`); 2 usage or input
-error.
+Exit codes: 0 success; 1 regression found (`compare --fail-on-regression`) or drift found
+(`compare-settings --fail-on-drift`); 2 usage or input error.
+
+## Build settings drift
+
+```console
+xcode-build-receipt create-settings <settings.json>... [--configuration <name>] [--label <text>]
+                                    [--source-root <dir>] [--output <snapshot.json>] [--force]
+xcode-build-receipt compare-settings <base.json> <head.json> [--configuration <name>]
+                                     [--source-root <dir>] [--output <report.md>] [--force] [--fail-on-drift]
+```
+
+Save the settings yourself; the tool never runs `xcodebuild`:
+
+```console
+$ xcodebuild -showBuildSettings -json -scheme WeatherApp -configuration Debug   > debug.json
+$ xcodebuild -showBuildSettings -json -scheme WeatherApp -configuration Release > release.json
+$ xcode-build-receipt create-settings debug.json release.json --label "main@4f2c1d0" --output base.settings.json
+$ xcode-build-receipt compare-settings base.settings.json head.settings.json --fail-on-drift
+```
+
+- Inputs are the JSON array printed by `xcodebuild -showBuildSettings -json`, or snapshots made by
+  `create-settings`. The configuration comes from each target's `CONFIGURATION` setting;
+  `--configuration` names it for files without one. Text output (without `-json`) and other
+  formats are rejected with a clear message.
+- `create-settings` writes a small, redacted snapshot of an **allowlist** of 33 settings per
+  target and configuration (deployment targets, Swift, optimization, SDK, architectures, signing
+  and Xcode version), combining several files, for example one per configuration. Everything else
+  in the output, such as paths, user names and bundle identifiers, is dropped.
+- `compare-settings` prints a deterministic Markdown report: a summary per category, highlights
+  that explain each change ("`IPHONEOS_DEPLOYMENT_TARGET` raised from 17.0 to 18.0 in WeatherApp
+  (Debug), WeatherApp (Release)"), the status of every target and configuration, and a table of
+  changes per target. `--fail-on-drift` exits with 1 when anything changed.
+- Signing identities, team IDs and provisioning profiles are never recorded, only whether they
+  are set; absolute paths keep only their last component (`<path>/iPhoneOS18.2.sdk`).
+
+| Category | Changes | Settings |
+|---|---:|---|
+| Deployment targets | 2 | `IPHONEOS_DEPLOYMENT_TARGET` |
+| Swift | 4 | `SWIFT_VERSION`, `SWIFT_STRICT_CONCURRENCY` |
+| Optimization | 2 | `SWIFT_OPTIMIZATION_LEVEL`, `DEBUG_INFORMATION_FORMAT` |
+| SDK | 18 | `SDKROOT`, `SDK_NAME`, `SDK_VERSION` |
+| Architectures | 1 | `ONLY_ACTIVE_ARCH` |
+
+`IPHONEOS_DEPLOYMENT_TARGET`: The oldest iOS version the target runs on. Raising it drops support
+for older devices; lowering it needs availability checks for newer APIs.
+
+- raised from 17\.0 to 18\.0 in WeatherApp (Debug), WeatherApp (Release)
+
+(excerpt; the full report is [examples/build-settings/drift.md](examples/build-settings/drift.md).
+The format, the allowlist, redaction and limitations are described in
+[docs/build-settings.md](docs/build-settings.md).)
 
 ### In CI
 
@@ -92,7 +146,12 @@ error.
 ```
 
 Keep `receipt.json` as a build artifact and compare it with the receipt of the base branch's last
-build to see what a pull request changed.
+build to see what a pull request changed. Build settings work the same way:
+
+```yaml
+- run: xcodebuild -showBuildSettings -json -scheme App -configuration Release > settings.json
+- run: xcode-build-receipt create-settings settings.json --label "$GITHUB_SHA" --output settings.snapshot.json
+```
 
 ## Privacy
 
@@ -106,13 +165,17 @@ environment description. Redaction is pattern-based and has limits; read
 
 ## Safety
 
-- Only `/usr/bin/xcrun xcresulttool` is run, with fixed argument arrays (`version`,
-  `get build-results`, `get test-results summary`, `get test-results tests`), never through a
-  shell, with a minimal environment, a timeout and an output limit. The bundle path is passed as an
-  absolute path so it cannot be mistaken for an option.
-- Nothing from a bundle or a receipt is executed. Build artifacts are not uploaded, copied or
-  modified, and there is no network access.
-- Receipts are validated (size limit, schema version, types) before they are compared.
+- Only `/usr/bin/xcrun xcresulttool` is run, and only by `create`, with fixed argument arrays
+  (`version`, `get build-results`, `get test-results summary`, `get test-results tests`), never
+  through a shell, with a minimal environment, a timeout and an output limit. The bundle path is
+  passed as an absolute path so it cannot be mistaken for an option. The other commands run
+  nothing.
+- `xcodebuild` is never run: build settings are read only from files you supply. Nothing is
+  built, and Xcode projects and signing configuration are never changed.
+- Nothing from a bundle, a receipt or a settings file is executed. Build artifacts are not
+  uploaded, copied or modified, and there is no network access.
+- Receipts, settings files and snapshots are validated (size limit, format version, types) before
+  they are compared.
 
 ## Related projects
 
