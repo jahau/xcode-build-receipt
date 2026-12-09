@@ -77,20 +77,26 @@ jobs:
         run: |
           # CI saves the settings with xcodebuild; xcode-build-receipt itself never runs it.
           for configuration in Debug Release; do
-            (cd IntegrationFixture/ReceiptSample && \
-              xcodebuild -showBuildSettings -json -scheme ReceiptSample -destination 'platform=macOS' \
-                -configuration "$configuration" -derivedDataPath "$RUNNER_TEMP/DerivedData") \
-              > "$RUNNER_TEMP/settings-$configuration.json"
+            xcodebuild -showBuildSettings -json -project IntegrationFixture/SettingsSample/SettingsSample.xcodeproj \
+              -target SettingsSample -configuration "$configuration" > "$RUNNER_TEMP/settings-$configuration.json"
           done
           bin="$(swift build -c release --show-bin-path)/xcode-build-receipt"
           "$bin" create-settings "$RUNNER_TEMP/settings-Debug.json" "$RUNNER_TEMP/settings-Release.json" \
-            --label "ci-${{ matrix.xcode }}" --source-root IntegrationFixture/ReceiptSample \
+            --label "ci-${{ matrix.xcode }}" --source-root IntegrationFixture/SettingsSample \
             --output "$RUNNER_TEMP/settings.snapshot.json"
           python3 scripts/check-integration-settings.py "$RUNNER_TEMP/settings.snapshot.json"
           "$bin" compare-settings "$RUNNER_TEMP/settings.snapshot.json" "$RUNNER_TEMP/settings-Debug.json" > "$RUNNER_TEMP/settings-drift.md"
-          grep -q "| ReceiptSample | Release | only in base |" "$RUNNER_TEMP/settings-drift.md"
+          grep -q "| SettingsSample | Release | only in base |" "$RUNNER_TEMP/settings-drift.md"
           "$bin" compare-settings "$RUNNER_TEMP/settings.snapshot.json" "$RUNNER_TEMP/settings.snapshot.json" --fail-on-drift > "$RUNNER_TEMP/settings-self.md"
           grep -q "^No drift: " "$RUNNER_TEMP/settings-self.md"
+          # xcodebuild lists no targets for a Swift package scheme; that must be a clear error.
+          (cd IntegrationFixture/ReceiptSample && xcodebuild -showBuildSettings -json -scheme ReceiptSample \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/DerivedData") > "$RUNNER_TEMP/settings-package.json"
+          if "$bin" create-settings "$RUNNER_TEMP/settings-package.json" 2> "$RUNNER_TEMP/package.err"; then
+            echo "expected an error for the Swift package's settings"; exit 1
+          fi
+          cat "$RUNNER_TEMP/package.err"
+          grep -q "lists no targets" "$RUNNER_TEMP/package.err"
       - name: Upload integration receipt
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
