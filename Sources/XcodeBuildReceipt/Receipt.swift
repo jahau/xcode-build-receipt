@@ -155,7 +155,7 @@ public struct Receipt: Codable, Equatable, Sendable {
 }
 
 public enum Version {
-    public static let current = "0.1.0"
+    public static let current = "0.2.0"
 }
 
 public enum ReceiptCodingError: Error, CustomStringConvertible, Equatable {

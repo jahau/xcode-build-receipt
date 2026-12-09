@@ -7,6 +7,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
 - `create-settings`: reads explicitly supplied `xcodebuild -showBuildSettings -json` output (one
@@ -52,5 +54,6 @@ Receipts (schema 1.0), `create` and `compare` are unchanged. `xcodebuild` is nev
   demo checked byte for byte, and CI on macOS 15 (Xcode 16.0, 16.4) and macOS 26 (Xcode 26.6) with
   real result bundles.
 
-[Unreleased]: https://github.com/jahau/xcode-build-receipt/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jahau/xcode-build-receipt/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jahau/xcode-build-receipt/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jahau/xcode-build-receipt/releases/tag/v0.1.0
