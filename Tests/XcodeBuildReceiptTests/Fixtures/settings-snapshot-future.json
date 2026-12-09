@@ -1,0 +1,10 @@
+{
+  "entries" : [],
+  "format" : "xcode-build-settings",
+  "formatVersion" : "2.0",
+  "settingNames" : [],
+  "tool" : {
+    "name" : "xcode-build-receipt",
+    "version" : "9.0.0"
+  }
+}

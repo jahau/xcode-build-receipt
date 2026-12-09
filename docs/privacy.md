@@ -35,6 +35,16 @@ identifiers, action titles, the bundle name and the label you give):
 
 Messages are cut to 500 characters.
 
+## Build settings snapshots
+
+`create-settings` and `compare-settings` keep only an allowlist of build settings (see
+[build-settings.md](build-settings.md)); everything else that `xcodebuild -showBuildSettings`
+prints, such as `HOME`, `USER`, project and DerivedData paths, bundle identifiers and compiler
+flags, is dropped. The kept values, target names, configuration names and labels are redacted with
+the rules above. `CODE_SIGN_IDENTITY`, `DEVELOPMENT_TEAM` and `PROVISIONING_PROFILE_SPECIFIER` are
+never recorded: a set value becomes `<signing identity>`, `<team id>` or `<provisioning profile>`.
+Error messages name only the file, not its location.
+
 ## Limits
 
 Redaction is pattern-based. It removes the identifiers listed above for the user and machine that
