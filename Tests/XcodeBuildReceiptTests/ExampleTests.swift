@@ -52,4 +52,42 @@ final class ExampleTests: XCTestCase {
         XCTAssertTrue(comparison.hasRegression)
         try check(Data(comparison.markdown().utf8), against: "comparison.md")
     }
+
+    // MARK: - Build settings drift
+
+    var settingsDir: URL { Fixtures.repositoryRoot.appendingPathComponent("examples/build-settings") }
+
+    func settingsSnapshot(side: String, label: String) throws -> BuildSettingsSnapshot {
+        let reader = BuildSettingsReader(redactor: demoRedactor)
+        let parts = try ["debug.json", "release.json"].map { name in
+            try reader.snapshot(from: try Data(contentsOf: settingsDir.appendingPathComponent(side).appendingPathComponent(name)), configuration: nil, label: nil)
+        }
+        return try BuildSettingsSnapshot.merged(parts, label: label)
+    }
+
+    func checkSettings(_ data: Data, against name: String) throws {
+        let url = settingsDir.appendingPathComponent(name)
+        if ProcessInfo.processInfo.environment["UPDATE_EXAMPLES"] == "1" {
+            try data.write(to: url)
+            return
+        }
+        let expected = try Data(contentsOf: url)
+        XCTAssertEqual(string(data), string(expected), "\(name) is out of date; run the tests with UPDATE_EXAMPLES=1")
+    }
+
+    func testBuildSettingsDrift() throws {
+        let baseJSON = try BuildSettingsCoding.encode(try settingsSnapshot(side: "base", label: "main@4f2c1d0"))
+        let headJSON = try BuildSettingsCoding.encode(try settingsSnapshot(side: "head", label: "pr-131@2d9e6f1"))
+        for json in [baseJSON, headJSON] {
+            let text = string(json)
+            for secret in ["/Users/demo", "/Applications", "DerivedData", "AB12CD34EF", "Demo Developer", "6F1A2B3C", "com.example", "App Store"] {
+                XCTAssertFalse(text.contains(secret), "snapshot contains \(secret)")
+            }
+        }
+        try checkSettings(baseJSON, against: "base.settings.json")
+        try checkSettings(headJSON, against: "head.settings.json")
+        let comparison = BuildSettingsComparison(base: try BuildSettingsCoding.decode(baseJSON), head: try BuildSettingsCoding.decode(headJSON))
+        XCTAssertTrue(comparison.hasDrift)
+        try checkSettings(Data(comparison.markdown().utf8), against: "drift.md")
+    }
 }
