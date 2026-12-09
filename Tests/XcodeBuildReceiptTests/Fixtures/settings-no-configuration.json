@@ -1,0 +1,33 @@
+[
+  {
+    "action" : "build",
+    "buildSettings" : {
+      "ARCHS" : "  arm64   arm64 ",
+      "CODE_SIGN_IDENTITY" : "  ",
+      "DEVELOPMENT_TEAM" : "AB12CD34EF",
+      "HOME" : "/Users/alice",
+      "IPHONEOS_DEPLOYMENT_TARGET" : "17.0",
+      "PROJECT_DIR" : "/Users/alice/Code/SampleApp",
+      "SDKROOT" : "iphoneos",
+      "SWIFT_VERSION" : "5.0",
+      "TARGET_NAME" : "SampleApp",
+      "USER" : "alice"
+    },
+    "target" : "SampleApp"
+  },
+  {
+    "action" : "build",
+    "buildSettings" : {
+      "ARCHS" : "  arm64   arm64 ",
+      "CODE_SIGN_IDENTITY" : "  ",
+      "DEVELOPMENT_TEAM" : "AB12CD34EF",
+      "HOME" : "/Users/alice",
+      "PROJECT_DIR" : "/Users/alice/Code/SampleApp",
+      "SDKROOT" : "iphoneos",
+      "SWIFT_VERSION" : "",
+      "TARGET_NAME" : "SampleKit",
+      "USER" : "alice"
+    },
+    "target" : "SampleKit"
+  }
+]
