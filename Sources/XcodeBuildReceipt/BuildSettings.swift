@@ -273,7 +273,7 @@ public enum BuildSettingsError: Error, CustomStringConvertible, Equatable {
         case .malformedSnapshot(let detail):
             return "the build settings snapshot is malformed: \(detail)"
         case .noEntries:
-            return "the build settings file lists no targets"
+            return "the build settings file lists no targets (xcodebuild prints an empty list for a Swift package scheme; use an Xcode project or workspace)"
         case .missingConfiguration(let target):
             return "target \(target) has no CONFIGURATION build setting; pass --configuration <name>"
         case .configurationMismatch(let target, let found, let given):

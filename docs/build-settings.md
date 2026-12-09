@@ -166,5 +166,10 @@ See [examples/build-settings](../examples/build-settings) for a complete example
   renaming a target shows it as removed and added.
 - Redaction is pattern-based (see [privacy.md](privacy.md)). Target names are kept; avoid personal
   data in them.
+- `xcodebuild -showBuildSettings -json` prints an empty list (`[]`) for the scheme of a Swift
+  package without an Xcode project (seen with Xcode 16.0 and 26.6), so packages cannot be compared
+  this way; use an Xcode project or workspace that contains the targets.
+- CI checks the format against real output of Xcode 16.0, 16.4 and 26.6 for a small macOS project
+  (`IntegrationFixture/SettingsSample`); other project types are covered by synthetic fixtures.
 - The tool never runs `xcodebuild`. Producing the input, and keeping it consistent between
   builds, is up to you.
