@@ -14,7 +14,7 @@ made, and lists are sorted.
     "xcresulttoolVersion" : { "available" : true, "value" : "24053 (format 3.56)" }
   },
   "tests" : { ... },
-  "tool" : { "name" : "xcode-build-receipt", "version" : "0.1.0" }
+  "tool" : { "name" : "xcode-build-receipt", "version" : "0.2.0" }
 }
 ```
 
