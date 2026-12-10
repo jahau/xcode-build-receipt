@@ -119,7 +119,7 @@ unchanged.
   "formatVersion" : "1.0",
   "label" : "main@4f2c1d0",
   "settingNames" : [ "ARCHS", ... ],
-  "tool" : { "name" : "xcode-build-receipt", "version" : "0.1.0" }
+  "tool" : { "name" : "xcode-build-receipt", "version" : "0.2.0" }
 }
 ```
 
