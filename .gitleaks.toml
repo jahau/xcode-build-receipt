@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up key in the redaction tests"
+regexes = [
+  '''^AKIAABCDEFGHIJKLMNOP$''',
+]
