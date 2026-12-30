@@ -37,6 +37,9 @@ jobs:
 
   test:
     name: test (${{ matrix.runner }}, Xcode ${{ matrix.xcode }})
+    # TEMPORARY: macOS is skipped while GitHub-hosted macOS runners are not being acquired.
+    # Every test job here needs macOS, so remove this line to run the tests again.
+    if: false
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
@@ -133,7 +136,8 @@ jobs:
   ci:
     name: ci
     if: always()
-    needs: [secrets, test]
+    # TEMPORARY: restore [secrets, test] when the test job is enabled again.
+    needs: [secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
